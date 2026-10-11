@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import Image from "next/image"
-import { ArrowLeft, ArrowRight } from "lucide-react"
+import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
@@ -68,9 +68,21 @@ export default async function CaseStudyPage({
 
           <h1 className="text-3xl md:text-5xl font-bold leading-tight mb-6 text-[#0B0B0B]">{project.title}</h1>
 
-          <p className="text-base md:text-lg text-[#393939] leading-relaxed max-w-2xl mb-10 font-medium">
+          <p className={`text-base md:text-lg text-[#393939] leading-relaxed max-w-2xl font-medium ${project.liveUrl ? "mb-6" : "mb-10"}`}>
             {project.description}
           </p>
+
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-black text-white text-sm md:text-base font-semibold px-6 py-3 rounded-[12px] mb-10 hover:bg-gray-900 transition-colors w-fit"
+            >
+              View live demo
+              <ExternalLink className="w-4 h-4" />
+            </a>
+          )}
 
           <div
             className={`${project.bgColor} relative overflow-hidden aspect-square border-[3px] border-black rounded-[32px] shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] p-8 md:p-14`}

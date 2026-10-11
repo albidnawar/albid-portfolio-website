@@ -12,6 +12,7 @@ export type CaseStudy = {
   highlights: { title: string; description: string; color: string }[]
   impact?: { area: string; before: string; after: string }[]
   gallery?: { src: string; alt: string; caption: string }[]
+  liveUrl?: string
 }
 
 export const caseStudies: CaseStudy[] = [
@@ -139,6 +140,78 @@ export const caseStudies: CaseStudy[] = [
         caption: "Platform totals, a growth-trend line chart and a content-mix breakdown, built with Recharts.",
       },
     ],
+  },
+  {
+    slug: "camtag",
+    title: "CamTag: Field photo collection & tagging platform",
+    tag: "Product Design & Full-Stack Development",
+    description:
+      "An installable, offline-first PWA for FMCG field reps to capture, tag, and auto-file shop-display photos straight to Google Drive, with an admin dashboard for attendance, review and tag housekeeping.",
+    logo: "/camtag/camtag-logo.png",
+    bgColor: "bg-[#2563EB]",
+    illustration: "/camtag/images/capture.jpg",
+    overview:
+      "CamTag gives FMCG field reps a fast, phone-first way to photograph shop displays, tag each shot with the brand, execution quality and shop type, and have it filed automatically into a structured Google Drive library, while a separate admin dashboard gives operations teams attendance, photo review and tag management in one place.",
+    challenge:
+      "Field teams needed a reliable capture flow that still worked with weak or no signal in-store, categorized every photo consistently (brand, good/bad execution, POSM/Category/SKU, shop type, GPS) without slowing reps down, and avoided per-photo cloud storage billing at scale. Admins, meanwhile, needed full oversight: attendance, upload health and tag data hygiene, without needing to be technical.",
+    solution:
+      "Built as an installable Next.js PWA with a Serwist service worker, so reps add it to their home screen and keep shooting with zero connectivity: photos save to an IndexedDB queue first and sync in the background with automatic retry and back-off once a signal returns. The capture screen itself is a tap-to-select flow sized for one-handed phone use, pairs every photo with required tags and an automatic GPS fix, and flags near-duplicate tags with a \"did you mean\" check when reps add a new one on the fly. A selfie-and-geolocation clock-in/out gates access to the camera each day. On the backend, every upload goes straight into a per-brand Google Drive folder tree via a connected OAuth account, named automatically from its tags, with bad-execution shots routed into their own top-level tree, so there's no separate object-storage bill. The admin dashboard rolls it all up into five tabs, Overview, Photos, Attendance, Reps and Tags, with filterable logs, CSV export, rep management and tag rename/merge/hard-delete tooling, refreshed by Recharts-driven trend charts.",
+    highlights: [
+      {
+        title: "Offline-first capture",
+        description: "A service-worker-backed local queue uploads automatically with retry and back-off once the rep's signal returns.",
+        color: "bg-[#2563EB]",
+      },
+      {
+        title: "Zero-cost media storage",
+        description: "Every photo routes into a structured, auto-named Google Drive tree instead of a paid object-storage bucket.",
+        color: "bg-[#1E7A5A]",
+      },
+      {
+        title: "One-handed field UX",
+        description: "Large tap-to-select tagging for brand, execution quality, display type and shop type, with automatic GPS tagging.",
+        color: "bg-[#9C7A2E]",
+      },
+      {
+        title: "Admin control center",
+        description: "Filterable photo and attendance logs, rep management, tag merge/dedup tooling, and live Recharts trend charts.",
+        color: "bg-[#FFC224]",
+      },
+    ],
+    impact: [
+      { area: "Shelf/display proof", before: "Paper notes or ad hoc phone photos shared informally", after: "Every photo auto-tagged, geo-stamped and filed to Drive" },
+      { area: "Field connectivity", before: "Risk of lost photos or data on a weak signal", after: "Local-first queue uploads automatically once back online" },
+      { area: "Storage cost", before: "Would need a paid object-storage bucket per photo", after: "Runs on free Google Drive storage via a connected OAuth account" },
+      { area: "Tag data hygiene", before: "Reps creating ad hoc, duplicate categories", after: "Fuzzy duplicate detection at creation plus admin merge tooling" },
+    ],
+    gallery: [
+      {
+        src: "/camtag/images/capture.jpg",
+        alt: "CamTag capture screen with a Take Photo button and tap-to-select Brand, execution, display type and shop type fields",
+        caption: "The main capture screen: one photo, then a handful of tap-to-select tags sized for one-handed, in-store use.",
+      },
+      {
+        src: "/camtag/images/admin-overview.jpg",
+        alt: "Admin Overview tab with upload totals, active reps, a 14-day uploads trend chart, and top brands and shop types",
+        caption: "Overview tab: uploads today/week/all-time, active reps, a trend chart, and top brands and shop types at a glance.",
+      },
+      {
+        src: "/camtag/images/admin-photos.jpg",
+        alt: "Admin Photos tab showing a filterable photo log with brand, type, shop type, execution and upload status columns",
+        caption: "Photo log: every capture with its tags and upload status, filterable by rep, brand, shop type and date, exportable to CSV.",
+      },
+      {
+        src: "/camtag/images/admin-tags.jpg",
+        alt: "Admin Tags tab managing Brands, Categories, POSM Types, SKU Types and Shop Types lists",
+        caption: "Tag housekeeping: rename, deactivate or merge the Brand, Category, POSM, SKU and Shop Type lists reps choose from in the field.",
+      },
+      {
+        src: "/camtag/images/admin-reps.jpg",
+        alt: "Admin Reps tab listing field reps with username, active status, admin role and manage actions",
+        caption: "Rep management: add a rep, toggle active status and admin role, or reset a password, all from one table.",
+      },
+    ],
+    liveUrl: "https://camtag-demo.vercel.app/",
   },
 ]
 
